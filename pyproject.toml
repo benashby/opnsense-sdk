@@ -1,0 +1,81 @@
+[build-system]
+requires = ["hatchling>=1.21.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "opnsense-sdk"
+version = "0.11.0"
+description = "Python SDK for OPNsense firewall API"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Ben Ashby", email = "ben@benashby.com"},
+]
+keywords = ["opnsense", "firewall", "api", "networking", "security"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Networking :: Firewalls",
+    "Topic :: System :: Systems Administration",
+    "Typing :: Typed",
+]
+
+dependencies = [
+    "requests>=2.31.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.0.0",
+    "twine>=4.0.0",
+    "ruff>=0.1.0",
+]
+mcp = [
+    "mcp>=1.2.0",
+    "pydantic>=2.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/benashby/opnsense-sdk"
+Repository = "https://github.com/benashby/opnsense-sdk"
+Changelog = "https://github.com/benashby/opnsense-sdk/blob/master/CHANGELOG.md"
+
+[project.scripts]
+opnsense-mcp = "opnsense_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["opnsense_client", "opnsense_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "opnsense_client/**",
+    "opnsense_mcp/**",
+    "examples/**",
+    "README.md",
+    "CHANGELOG.md",
+    "CLAUDE.md",
+    "GIT_GUIDELINES.md",
+    ".env.example",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]  # Line too long (handled by formatter)
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
